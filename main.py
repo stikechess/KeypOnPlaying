@@ -72,7 +72,8 @@ def fretboard(tuning, dots, muted=()):
         svg += f'<line x1="0" y1="{30+f*50}" x2="{width}" y2="{30+f*50}" stroke="currentColor" stroke-width="{5 if f == 0 else 1}"/>'
     for s, f, name in dots:
         y = 15 if f == 0 else 5 + f * 50
-        svg += f'<circle cx="{s*40}" cy="{y}" r="13" fill="#fb3"/><text x="{s*40}" y="{y+5}" text-anchor="middle" font-size="13" fill="black">{name}</text>'
+        colour = "#c60" if f == 0 else "#fb3"
+        svg += f'<circle cx="{s*40}" cy="{y}" r="13" fill="{colour}"/><text x="{s*40}" y="{y+5}" text-anchor="middle" font-size="13" fill="black">{name}</text>'
     return f'<svg viewBox="-20 0 {width+40} 240">{svg}</svg>'
 
 @when("change", "select")
