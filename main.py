@@ -5,7 +5,7 @@ NATURAL = [0, 2, 4, 5, 7, 9, 11]
 STEPS = {"major": [0, 2, 4, 5, 7, 9, 11], "minor": [0, 2, 3, 5, 7, 8, 10]}
 TONICS = {"major": "C Db D Eb E F F# G Ab A Bb B",
           "minor": "C C# D Eb E F F# G G# A Bb B"}
-TUNINGS = {"Guitar": [4, 9, 2, 7, 11, 4], "Ukulele": [7, 0, 4, 9]}
+TUNINGS = {"Guitar": [4, 9, 2, 7, 11, 4], "Ukulele": [7, 0, 4, 9], "Mandolin": [7,2,9,4]}
 
 def pitch(name):
     return (NATURAL[LETTERS.index(name[0])] + name.count("#") - name.count("b")) % 12
