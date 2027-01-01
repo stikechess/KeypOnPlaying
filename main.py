@@ -5,7 +5,7 @@ NATURAL = [0, 2, 4, 5, 7, 9, 11]
 STEPS = {"major": [0, 2, 4, 5, 7, 9, 11], "minor": [0, 2, 3, 5, 7, 8, 10]}
 TONICS = {"major": "C Db D Eb E F F# G Ab A Bb B",
           "minor": "C C# D Eb E F F# G G# A Bb B"}
-TUNINGS = {"Guitar": [4, 9, 2, 7, 11, 4], "Ukulele": [7, 0, 4, 9], "Mandolin": [7,2,9,4]}
+TUNINGS = {"Guitar": [4, 9, 2, 7, 11, 4], "Ukulele": [7, 0, 4, 9], "Mandolin": [7, 2, 9, 4]}
 WIDTHS = {"Guitar": [6, 5, 4, 3, 2, 1.5], "Ukulele": [2.5, 4, 3, 1.5], "Mandolin": [5, 4, 2.5, 1.5]}
 
 def pitch(name):
@@ -63,11 +63,11 @@ def piano(names):
     return f'<svg viewBox="-1 -1 212 132">{white}{black}</svg>'
 
 def fretboard(tuning, dots, muted=()):
-    top = 7 if tuning == TUNINGS["Mandolin"] else 4
+    name = [n for n in TUNINGS if TUNINGS[n] == tuning][0]
+    top = {"Guitar": 5, "Ukulele": 4, "Mandolin": 7}[name]
     width = (len(tuning) - 1) * 40
     bottom = 30 + top * 50
     svg = ""
-          name = [n for n in TUNINGS if TUNINGS[n] == tuning][0]
     for s in range(len(tuning)):
         thick = WIDTHS[name][s]
         svg += f'<line x1="{s*40}" y1="30" x2="{s*40}" y2="{bottom}" stroke="currentColor" stroke-width="{thick}"/>'
@@ -105,14 +105,14 @@ def draw(event=None):
             else:
                 picture = "<p>No easy shape in the first four frets.</p>"
         else:
-            dots = [(s, f, names[(o + f) % 12]) for s, o in enumerate(tuning) for f in range(8 if inst == "Mandolin" else 5) if (o + f) % 12 in names]
+            dots = [(s, f, names[(o + f) % 12]) for s, o in enumerate(tuning) for f in range({"Guitar": 6, "Ukulele": 5, "Mandolin": 8}[inst]) if (o + f) % 12 in names]
             picture = fretboard(tuning, dots)
     document.querySelector("#out").innerHTML = f"<h2>{title}</h2><p>{text}</p>{picture}"
 
-          options = ""
-          for m in STEPS:
-              suffix = "m" if m == "minor" else ""
-              for t in TONICS[m].split():
-                  options += f'<option value="{t} {m}">{t}{suffix}</option>'
-          document.querySelector("#key").innerHTML = options
-          draw()
+options = ""
+for m in STEPS:
+    suffix = "m" if m == "minor" else ""
+    for t in TONICS[m].split():
+        options += f'<option value="{t} {m}">{t}{suffix}</option>'
+document.querySelector("#key").innerHTML = options
+draw()
