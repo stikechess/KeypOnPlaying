@@ -102,7 +102,7 @@ def draw(event=None):
             else:
                 picture = "<p>No easy shape in the first four frets.</p>"
         else:
-            dots = [(s, f, names[(o + f) % 12]) for s, o in enumerate(tuning) for f in range(5) if (o + f) % 12 in names]
+            dots = [(s, f, names[(o + f) % 12]) for s, o in enumerate(tuning) for f in range(8 if inst == "Mandolin" else 5) if (o + f) % 12 in names]
             picture = fretboard(tuning, dots)
     document.querySelector("#out").innerHTML = f"<h2>{title}</h2><p>{text}</p>{picture}"
 
