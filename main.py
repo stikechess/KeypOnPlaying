@@ -107,5 +107,5 @@ def draw(event=None):
     document.querySelector("#out").innerHTML = f"<h2>{title}</h2><p>{text}</p>{picture}"
 
 document.querySelector("#key").innerHTML = "".join(
-    f'<option value="{t} {m}">{t} {"m" if m == "minor" else ""}</option>' for m in STEPS for t in TONICS[m].split())
+    f'<option value="{t} {m}">{t}{"m" if m == "minor" else ""}</option>' for m in STEPS for t in TONICS[m].split())
 draw()
