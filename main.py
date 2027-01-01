@@ -48,7 +48,7 @@ def shape(tuning, chord):
 
 def piano(names):
     white, black = "", ""
-    for i in range(14):
+    for i in range(7):
         p = NATURAL[i % 7]
         x = i * 30
         white += f'<rect x="{x}" y="0" width="30" height="130" fill="{"#fb3" if p in names else "white"}" stroke="black"/>'
@@ -59,7 +59,7 @@ def piano(names):
             black += f'<rect x="{x+20}" y="0" width="20" height="80" fill="{"#c60" if b in names else "black"}" stroke="black"/>'
             if b in names:
                 black += f'<text x="{x+30}" y="70" text-anchor="middle" font-size="11" fill="white">{names[b]}</text>'
-    return f'<svg viewBox="-1 -1 422 132">{white}{black}</svg>'
+    return f'<svg viewBox="-1 -1 212 132">{white}{black}</svg>'
 
 def fretboard(tuning, dots, muted=()):
     width = (len(tuning) - 1) * 40
