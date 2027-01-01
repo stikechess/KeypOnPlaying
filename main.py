@@ -6,6 +6,7 @@ STEPS = {"major": [0, 2, 4, 5, 7, 9, 11], "minor": [0, 2, 3, 5, 7, 8, 10]}
 TONICS = {"major": "C Db D Eb E F F# G Ab A Bb B",
           "minor": "C C# D Eb E F F# G G# A Bb B"}
 TUNINGS = {"Guitar": [4, 9, 2, 7, 11, 4], "Ukulele": [7, 0, 4, 9], "Mandolin": [7,2,9,4]}
+WIDTHS = {"Guitar": [6, 5, 4, 3, 2, 1.5], "Ukulele": [2.5, 4, 3, 1.5], "Mandolin": [5, 4, 2.5, 1.5]}
 
 def pitch(name):
     return (NATURAL[LETTERS.index(name[0])] + name.count("#") - name.count("b")) % 12
@@ -66,8 +67,10 @@ def fretboard(tuning, dots, muted=()):
     width = (len(tuning) - 1) * 40
     bottom = 30 + top * 50
     svg = ""
+          name = [n for n in TUNINGS if TUNINGS[n] == tuning][0]
     for s in range(len(tuning)):
-        svg += f'<line x1="{s*40}" y1="30" x2="{s*40}" y2="{bottom}" stroke="currentColor"/>'
+        thick = WIDTHS[name][s]
+        svg += f'<line x1="{s*40}" y1="30" x2="{s*40}" y2="{bottom}" stroke="currentColor" stroke-width="{thick}"/>'
         if s in muted:
             svg += f'<text x="{s*40}" y="18" text-anchor="middle" fill="currentColor">x</text>'
     for f in range(top + 1):
