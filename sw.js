@@ -1,4 +1,4 @@
-const CACHE = "keys-v1.5";
+const CACHE = "keys-v1.6";
 const FILES = ["./", "index.html", "main.py", "manifest.json",
   "https://pyscript.net/releases/2024.11.1/core.js",
   "https://pyscript.net/releases/2024.11.1/core.css"];
