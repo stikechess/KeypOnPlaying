@@ -62,19 +62,21 @@ def piano(names):
     return f'<svg viewBox="-1 -1 212 132">{white}{black}</svg>'
 
 def fretboard(tuning, dots, muted=()):
+    top = 7 if tuning == TUNINGS["Mandolin"] else 4
     width = (len(tuning) - 1) * 40
+    bottom = 30 + top * 50
     svg = ""
     for s in range(len(tuning)):
-        svg += f'<line x1="{s*40}" y1="30" x2="{s*40}" y2="230" stroke="currentColor"/>'
+        svg += f'<line x1="{s*40}" y1="30" x2="{s*40}" y2="{bottom}" stroke="currentColor"/>'
         if s in muted:
             svg += f'<text x="{s*40}" y="18" text-anchor="middle" fill="currentColor">x</text>'
-    for f in range(5):
+    for f in range(top + 1):
         svg += f'<line x1="0" y1="{30+f*50}" x2="{width}" y2="{30+f*50}" stroke="currentColor" stroke-width="{5 if f == 0 else 1}"/>'
     for s, f, name in dots:
         y = 15 if f == 0 else 5 + f * 50
         colour = "#c60" if f == 0 else "#fb3"
         svg += f'<circle cx="{s*40}" cy="{y}" r="13" fill="{colour}"/><text x="{s*40}" y="{y+5}" text-anchor="middle" font-size="13" fill="black">{name}</text>'
-    return f'<svg viewBox="-20 0 {width+40} 240">{svg}</svg>'
+    return f'<svg viewBox="-20 0 {width+40} {bottom+10}">{svg}</svg>'
 
 @when("change", "select")
 def draw(event=None):
