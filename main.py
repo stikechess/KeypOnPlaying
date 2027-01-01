@@ -64,7 +64,7 @@ def piano(names):
 
 def fretboard(tuning, dots, muted=()):
     name = [n for n in TUNINGS if TUNINGS[n] == tuning][0]
-    top = {"Guitar": 5, "Ukulele": 4, "Mandolin": 7}[name]
+    top = {"Guitar": 4, "Ukulele": 4, "Mandolin": 7}[name]
     width = (len(tuning) - 1) * 40
     bottom = 30 + top * 50
     svg = ""
@@ -106,7 +106,7 @@ def draw(event=None):
             else:
                 picture = "<p>No easy shape in the first four frets.</p>"
         else:
-            dots = [(s, f, names[(o + f) % 12]) for s, o in enumerate(tuning) for f in range({"Guitar": 6, "Ukulele": 5, "Mandolin": 8}[inst]) if (o + f) % 12 in names]
+            dots = [(s, f, names[(o + f) % 12]) for s, o in enumerate(tuning) for f in range({"Guitar": 5, "Ukulele": 5, "Mandolin": 8}[inst]) if (o + f) % 12 in names]
             picture = fretboard(tuning, dots)
     document.querySelector("#out").innerHTML = f"<h2>{title}</h2><p>{text}</p>{picture}"
 
