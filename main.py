@@ -74,8 +74,8 @@ def fretboard(tuning, dots, muted=()):
         if s in muted:
             svg += f'<text x="{s*40}" y="18" text-anchor="middle" fill="currentColor">x</text>'
     for f in range(top + 1):
-        svg += f'<line x1="0" y1="{30+f*50}" x2="{width}" y2="{30+f*50}" stroke="currentColor" stroke-width="{10 if f == 0 else 1}" stroke-linecap="round"/>'
-        svg += f'<line x1="-6" y1="30" x2="{width+6}" y2="30" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>'
+        svg += f'<line x1="0" y1="{30+f*50}" x2="{width}" y2="{30+f*50}" stroke="currentColor" stroke-width="{6 if f == 0 else 1}" stroke-linecap="round"/>'
+        svg += f'<line x1="-2" y1="30" x2="{width+2}" y2="30" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>'
     for s, f, name in dots:
         y = 15 if f == 0 else 5 + f * 50
         colour = "#c60" if f == 0 else "#fb3"
