@@ -106,6 +106,10 @@ def draw(event=None):
             picture = fretboard(tuning, dots)
     document.querySelector("#out").innerHTML = f"<h2>{title}</h2><p>{text}</p>{picture}"
 
-document.querySelector("#key").innerHTML = "".join(
-    f'<option value="{t} {m}">{t}{"m" if m == "minor" else ""}</option>' for m in STEPS for t in TONICS[m].split())
+options = ""
+for m in STEPS:
+    suffix = "m" if m == "minor" else ""
+    for t in TONICS[m].split():
+        options += f'<option value="{t} {m}">{t}{suffix}</option>'
+document.querySelector("#key").innerHTML = options
 draw()
